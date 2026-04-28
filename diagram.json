@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "Smart Door Lock",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno",   "top": 350, "left": 150,   "attrs": {} },
+    { "type": "wokwi-lcd1602",     "id": "lcd",   "top": 80,   "left": 400,  "attrs": { "pins": "i2c", "address": "0x27" } },
+    { "type": "wokwi-servo",       "id": "servo", "top": 450, "left": 400, "attrs": {} }
+  ],
+  "connections": [
+    ["lcd:GND", "uno:GND", "black",  []],
+    ["lcd:VCC", "uno:5V",  "red",    []],
+    ["lcd:SDA", "uno:A4",  "blue",   []],
+    ["lcd:SCL", "uno:A5",  "green",  []],
+    ["servo:PWM", "uno:9",   "yellow", []],
+    ["servo:V+",  "uno:5V",  "red",    []],
+    ["servo:GND", "uno:GND", "black",  []]
+  ],
+  "serialMonitor": { "display": "terminal" }
+}
